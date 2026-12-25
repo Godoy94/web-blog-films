@@ -1,10 +1,10 @@
 # Blog Filmes
 
-[![CI](https://github.com/Godoy94/blog-films/actions/workflows/ci.yml/badge.svg)](https://github.com/Godoy94/blog-films/actions/workflows/ci.yml)
+[![CI](https://github.com/Godoy94/web-blog-films/actions/workflows/ci.yml/badge.svg)](https://github.com/Godoy94/web-blog-films/actions/workflows/ci.yml)
 
 Um blog pequeno para buscar filmes e séries, guardar o título como post e abrir a ficha. A lista fica neste navegador: não tem servidor próprio. O mesmo aplicativo existe em Angular, React e Vue, com as mesmas telas.
 
-![Tela inicial do Blog Filmes com o post Breaking Bad](docs/preview-home.png)
+![Tela inicial do Blog Filmes com o post Breaking Bad](docs/screenshot.png)
 
 ## O que ele faz
 
@@ -42,13 +42,13 @@ Na Vercel, o `vercel.json` publica a versão Angular (`angular/dist/blog-filmes`
 
 ## As três versões
 
-É preciso ter Node.js 18 ou superior.
+É preciso ter Node.js 22 ou superior.
 
 | Pasta | Como é feita | No navegador |
 | --- | --- | --- |
-| `angular/` | Angular 16, TypeScript, Bootstrap 5 | http://localhost:4200 |
-| `react/` | React 19, Vite, TypeScript, Bootstrap 5 | http://localhost:5173 |
-| `vue/` | Vue 3, Vite, TypeScript, Bootstrap 5 | http://localhost:5174 |
+| `angular/` | Angular 22.3.4, TypeScript, Bootstrap 5, Vitest, oxlint | http://localhost:4200 |
+| `react/` | React 19.3.1, Vite, TypeScript, Bootstrap 5, Vitest, oxlint | http://localhost:5173 |
+| `vue/` | Vue 3.5.48, Vite, TypeScript, Bootstrap 5, Vitest, oxlint | http://localhost:5174 |
 
 ### Angular
 
@@ -81,9 +81,9 @@ npm test
 npm run build
 ```
 
-O Angular abre o Chrome em modo headless. React e Vue usam o Vitest com jsdom.
+As três versões usam Vitest com jsdom para testes e oxlint para análise estática (`npm run lint`).
 
-O workflow [CI](https://github.com/Godoy94/blog-films/actions/workflows/ci.yml) faz a instalação, o build e os testes das três versões a cada push e em cada pull request.
+O workflow [CI](https://github.com/Godoy94/web-blog-films/actions/workflows/ci.yml) faz a instalação, o build e os testes das três versões a cada push e em cada pull request.
 
 ## Autor
 

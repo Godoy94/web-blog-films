@@ -1,9 +1,10 @@
 import { NO_ERRORS_SCHEMA } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { FormsModule } from '@angular/forms';
-import { HttpClientTestingModule, HttpTestingController } from '@angular/common/http/testing';
+import { provideHttpClient } from '@angular/common/http';
+import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';
 import { Router } from '@angular/router';
-import { RouterTestingModule } from '@angular/router/testing';
+import { provideRouter } from '@angular/router';
 import { NewPostComponent } from './new-post.component';
 
 describe('NewPostComponent', () => {
@@ -15,7 +16,8 @@ describe('NewPostComponent', () => {
     window.__ENV = { OMDB_API_KEY: '' };
     localStorage.removeItem('blog-filmes.posts');
     TestBed.configureTestingModule({
-      imports: [FormsModule, HttpClientTestingModule, RouterTestingModule],
+      providers: [provideHttpClient(), provideHttpClientTesting(), provideRouter([])],
+      imports: [FormsModule, ],
       declarations: [NewPostComponent],
       schemas: [NO_ERRORS_SCHEMA]
     });
@@ -37,7 +39,7 @@ describe('NewPostComponent', () => {
     component.searchTerm = '   ';
     component.searchMovies();
     expect(component.notice).toBe('Digite um título para buscar.');
-    expect(component.loading).toBeFalse();
+    expect(component.loading).toBe(false);
     http.expectNone(() => true);
   });
 
@@ -66,7 +68,7 @@ describe('NewPostComponent', () => {
 
   it('should save a sample title and go back to the posts', () => {
     const router = TestBed.inject(Router);
-    const navigate = spyOn(router, 'navigate');
+    const navigate = vi.spyOn(router, 'navigate');
     component.searchTerm = 'matrix';
     component.searchMovies();
     component.addMovieToDb(component.searchResults[0]);

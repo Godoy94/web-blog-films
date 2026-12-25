@@ -6,6 +6,7 @@ import { ApiService } from 'src/app/services/api.service';
 import { DbService } from 'src/app/services/db.service';
 
 @Component({
+  standalone: false,
   selector: 'app-new-post',
   templateUrl: './new-post.component.html',
   styleUrls: ['./new-post.component.css'],

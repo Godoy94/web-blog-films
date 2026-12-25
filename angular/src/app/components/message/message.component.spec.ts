@@ -20,8 +20,8 @@ describe('MessageComponent', () => {
   });
 
   it('should show a warning and emit when it is closed', () => {
-    component.message = 'Olhe aqui';
-    component.kind = 'warning';
+    fixture.componentRef.setInput('message', 'Olhe aqui');
+    fixture.componentRef.setInput('kind', 'warning');
     fixture.detectChanges();
     expect(fixture.nativeElement.textContent).toContain('Atenção');
     expect(fixture.nativeElement.textContent).toContain('Olhe aqui');
@@ -32,6 +32,6 @@ describe('MessageComponent', () => {
     });
     const button = fixture.nativeElement.querySelector('button') as HTMLButtonElement;
     button.click();
-    expect(closed).toBeTrue();
+    expect(closed).toBe(true);
   });
 });

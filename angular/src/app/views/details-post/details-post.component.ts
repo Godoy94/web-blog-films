@@ -1,4 +1,4 @@
-import { Component, OnDestroy, OnInit } from '@angular/core';
+import { ChangeDetectorRef, Component, OnDestroy, OnInit } from '@angular/core';
 import { Title } from '@angular/platform-browser';
 import { ActivatedRoute } from '@angular/router';
 import { Subscription, EMPTY } from 'rxjs';
@@ -7,6 +7,7 @@ import { MovieFull, hasValue, posterUrl, typeLabel } from 'src/app/models/movie'
 import { ApiService } from 'src/app/services/api.service';
 
 @Component({
+  standalone: false,
   selector: 'app-details-post',
   templateUrl: './details-post.component.html',
   styleUrls: ['./details-post.component.css']
@@ -27,7 +28,8 @@ export class DetailsPostComponent implements OnInit, OnDestroy {
   constructor(
     private route: ActivatedRoute,
     private apiService: ApiService,
-    private title: Title
+    private title: Title,
+    private cdr: ChangeDetectorRef
   ) {}
 
   ngOnInit(): void {
@@ -63,6 +65,7 @@ export class DetailsPostComponent implements OnInit, OnDestroy {
         this.loading = false;
         this.movieDetails = movie;
         this.title.setTitle(`${movie.Title} · Blog Filmes`);
+        this.cdr.markForCheck();
       });
   }
 

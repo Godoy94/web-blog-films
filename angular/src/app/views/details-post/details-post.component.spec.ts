@@ -1,8 +1,9 @@
-import { NO_ERRORS_SCHEMA } from '@angular/core';
+import { NO_ERRORS_SCHEMA, provideZoneChangeDetection } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { HttpClientTestingModule, HttpTestingController } from '@angular/common/http/testing';
+import { provideHttpClient } from '@angular/common/http';
+import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';
 import { ActivatedRoute } from '@angular/router';
-import { RouterTestingModule } from '@angular/router/testing';
+import { provideRouter } from '@angular/router';
 import { of } from 'rxjs';
 import { DetailsPostComponent } from './details-post.component';
 import { MovieFull } from 'src/app/models/movie';
@@ -16,9 +17,9 @@ describe('DetailsPostComponent', () => {
     beforeEach(() => {
       window.__ENV = { OMDB_API_KEY: '' };
       TestBed.configureTestingModule({
-        imports: [HttpClientTestingModule, RouterTestingModule],
+        imports: [],
         declarations: [DetailsPostComponent],
-        providers: [
+        providers: [provideZoneChangeDetection(), provideHttpClient(), provideHttpClientTesting(), provideRouter([]), 
           {
             provide: ActivatedRoute,
             useValue: { params: of({ imdbID: 'tt0903747' }) }
@@ -42,7 +43,7 @@ describe('DetailsPostComponent', () => {
 
     it('should show the bundled fiche and mention the sample', () => {
       http.expectNone(() => true);
-      expect(component.loading).toBeFalse();
+      expect(component.loading).toBe(false);
       expect(component.movieDetails?.Title).toBe('Breaking Bad');
       expect(fixture.nativeElement.textContent).toContain('amostra');
       expect(fixture.nativeElement.textContent).toContain('Vince Gilligan');
@@ -56,9 +57,9 @@ describe('DetailsPostComponent', () => {
     beforeEach(() => {
       window.__ENV = { OMDB_API_KEY: '' };
       TestBed.configureTestingModule({
-        imports: [HttpClientTestingModule, RouterTestingModule],
+        imports: [],
         declarations: [DetailsPostComponent],
-        providers: [
+        providers: [provideZoneChangeDetection(), provideHttpClient(), provideHttpClientTesting(), provideRouter([]), 
           {
             provide: ActivatedRoute,
             useValue: { params: of({ imdbID: 'tt0000000' }) }
@@ -79,7 +80,7 @@ describe('DetailsPostComponent', () => {
     it('should explain how to set the API key', () => {
       http.expectNone(() => true);
       expect(component.errorMessage).toContain('OMDB_API_KEY');
-      expect(component.loading).toBeFalse();
+      expect(component.loading).toBe(false);
     });
   });
 
@@ -90,9 +91,9 @@ describe('DetailsPostComponent', () => {
     beforeEach(() => {
       window.__ENV = { OMDB_API_KEY: 'test-key' };
       TestBed.configureTestingModule({
-        imports: [HttpClientTestingModule, RouterTestingModule],
+        imports: [],
         declarations: [DetailsPostComponent],
-        providers: [
+        providers: [provideZoneChangeDetection(), provideHttpClient(), provideHttpClientTesting(), provideRouter([]), 
           {
             provide: ActivatedRoute,
             useValue: { params: of({ imdbID: 'tt0211915' }) }

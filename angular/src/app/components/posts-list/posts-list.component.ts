@@ -3,6 +3,7 @@ import { MovieShort, posterUrl, typeLabel } from 'src/app/models/movie';
 import { DbService } from 'src/app/services/db.service';
 
 @Component({
+  standalone: false,
   selector: 'app-posts-list',
   templateUrl: './posts-list.component.html',
   styleUrls: ['./posts-list.component.css'],

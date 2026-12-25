@@ -17,9 +17,9 @@ describe('movie helpers', () => {
   });
 
   it('should treat N/A as an empty value', () => {
-    expect(hasValue('N/A')).toBeFalse();
-    expect(hasValue('')).toBeFalse();
-    expect(hasValue(null)).toBeFalse();
-    expect(hasValue('PG')).toBeTrue();
+    expect(hasValue('N/A')).toBe(false);
+    expect(hasValue('')).toBe(false);
+    expect(hasValue(null)).toBe(false);
+    expect(hasValue('PG')).toBe(true);
   });
 });

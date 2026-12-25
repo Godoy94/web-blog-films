@@ -1,5 +1,6 @@
 import { TestBed } from '@angular/core/testing';
-import { HttpClientTestingModule, HttpTestingController } from '@angular/common/http/testing';
+import { provideHttpClient } from '@angular/common/http';
+import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';
 import { ApiService } from './api.service';
 import { MovieFull } from '../models/movie';
 
@@ -10,7 +11,8 @@ describe('ApiService', () => {
   beforeEach(() => {
     window.__ENV = { OMDB_API_KEY: '' };
     TestBed.configureTestingModule({
-      imports: [HttpClientTestingModule]
+      providers: [provideHttpClient(), provideHttpClientTesting()],
+      imports: []
     });
     service = TestBed.inject(ApiService);
     http = TestBed.inject(HttpTestingController);
@@ -31,7 +33,7 @@ describe('ApiService', () => {
     });
 
     http.expectNone(() => true);
-    expect(service.isConfigured()).toBeFalse();
+    expect(service.isConfigured()).toBe(false);
     expect(titles).toEqual(['Interstellar']);
   });
 

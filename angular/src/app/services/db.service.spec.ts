@@ -36,7 +36,7 @@ describe('DbService', () => {
     service.postMovie(movie).subscribe(() => {
       saved = true;
     });
-    expect(saved).toBeTrue();
+    expect(saved).toBe(true);
 
     let duplicate = '';
     service.postMovie(movie).subscribe({
